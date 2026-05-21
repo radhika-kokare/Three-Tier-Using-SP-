@@ -1,0 +1,125 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{C7F67179-B65D-4CB0-B3A6-BAD7FF3C3B05}|EmployeeManagement.API\\EmployeeManagement.API.csproj|c:\\users\\hp\\desktop\\supraaradha\\threetierusingsp29dec2025\\employeemanagement\\employeemanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{C7F67179-B65D-4CB0-B3A6-BAD7FF3C3B05}|EmployeeManagement.API\\EmployeeManagement.API.csproj|solutionrelative:employeemanagement.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{C7F67179-B65D-4CB0-B3A6-BAD7FF3C3B05}|EmployeeManagement.API\\EmployeeManagement.API.csproj|C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\employeemanagement.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{C7F67179-B65D-4CB0-B3A6-BAD7FF3C3B05}|EmployeeManagement.API\\EmployeeManagement.API.csproj|solutionrelative:employeemanagement.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AA8039E-A1E5-4AAE-82DF-9EDCCE13CF33}|EmployeeManagement.DAL\\EmployeeManagement.DAL.csproj|C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\employeemanagement.dal\\dbhelper\\dbconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AA8039E-A1E5-4AAE-82DF-9EDCCE13CF33}|EmployeeManagement.DAL\\EmployeeManagement.DAL.csproj|solutionrelative:employeemanagement.dal\\dbhelper\\dbconnection.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AA8039E-A1E5-4AAE-82DF-9EDCCE13CF33}|EmployeeManagement.DAL\\EmployeeManagement.DAL.csproj|C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\employeemanagement.dal\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AA8039E-A1E5-4AAE-82DF-9EDCCE13CF33}|EmployeeManagement.DAL\\EmployeeManagement.DAL.csproj|solutionrelative:employeemanagement.dal\\repositories\\userrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5AA8039E-A1E5-4AAE-82DF-9EDCCE13CF33}|EmployeeManagement.DAL\\EmployeeManagement.DAL.csproj|C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\employeemanagement.dal\\repositories\\employeerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5AA8039E-A1E5-4AAE-82DF-9EDCCE13CF33}|EmployeeManagement.DAL\\EmployeeManagement.DAL.csproj|solutionrelative:employeemanagement.dal\\repositories\\employeerepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 196,
+          "SelectedChildIndex": 6,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:128:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c4feeaa-4718-4aa9-859d-94ce25d182ba}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{1c64b9c2-e352-428e-a56d-0ace190b99a6}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{d78612c7-9962-4b83-95d9-268046dad23a}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{cf577b8c-4134-11d2-83e5-00c04f9902c1}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.API\\Program.cs",
+              "RelativeDocumentMoniker": "EmployeeManagement.API\\Program.cs",
+              "ToolTip": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.API\\Program.cs",
+              "RelativeToolTip": "EmployeeManagement.API\\Program.cs",
+              "ViewState": "AQIAAB4AAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-16T06:07:17.817Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.API\\appsettings.json",
+              "RelativeDocumentMoniker": "EmployeeManagement.API\\appsettings.json",
+              "ToolTip": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.API\\appsettings.json",
+              "RelativeToolTip": "EmployeeManagement.API\\appsettings.json",
+              "ViewState": "AQIAAAAAAAAAAAAAAAAAAAwAAAAKAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-02-13T07:20:36.933Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "DbConnection.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.DAL\\DBHelper\\DbConnection.cs",
+              "RelativeDocumentMoniker": "EmployeeManagement.DAL\\DBHelper\\DbConnection.cs",
+              "ToolTip": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.DAL\\DBHelper\\DbConnection.cs",
+              "RelativeToolTip": "EmployeeManagement.DAL\\DBHelper\\DbConnection.cs",
+              "ViewState": "AQIAAAYAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-13T07:17:41.605Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "UserRepository.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.DAL\\Repositories\\UserRepository.cs",
+              "RelativeDocumentMoniker": "EmployeeManagement.DAL\\Repositories\\UserRepository.cs",
+              "ToolTip": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.DAL\\Repositories\\UserRepository.cs",
+              "RelativeToolTip": "EmployeeManagement.DAL\\Repositories\\UserRepository.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAAACQAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-13T05:54:03.401Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "EmployeeRepository.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.DAL\\Repositories\\EmployeeRepository.cs",
+              "RelativeDocumentMoniker": "EmployeeManagement.DAL\\Repositories\\EmployeeRepository.cs",
+              "ToolTip": "C:\\Users\\HP\\Desktop\\SupraaRadha\\ThreeTierUsingSP29Dec2025\\EmployeeManagement\\EmployeeManagement.DAL\\Repositories\\EmployeeRepository.cs",
+              "RelativeToolTip": "EmployeeManagement.DAL\\Repositories\\EmployeeRepository.cs",
+              "ViewState": "AQIAAAkAAAAAAAAAAAAAAAAAAAAAAAAA",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-02-13T05:53:41.422Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

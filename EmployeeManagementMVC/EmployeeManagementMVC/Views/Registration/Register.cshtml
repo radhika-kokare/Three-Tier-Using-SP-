@@ -1,0 +1,301 @@
+﻿@{
+    ViewData["Title"] = "Employee Registration";
+}
+
+<div class="container min-vh-100 d-flex justify-content-center align-items-center py-4">
+    <div class="card shadow-lg rounded-4" style="width:650px; max-height:85vh;">
+        <div class="card-body overflow-auto p-4">
+
+            <!-- ✅ VIEW RECORDS BUTTON (PLACE HERE) -->
+            <div class="d-flex justify-content-end mb-3">
+                <a asp-controller="Registration"
+                   asp-action="ViewRecords"
+                   class="btn btn-info">
+                    View Records
+                </a>
+            </div>
+
+
+            <!-- ================= PERSONAL DETAILS ================= -->
+            <h4 class="text-center mb-3 sticky-top bg-white py-2 border-bottom">
+                Personal Details
+            </h4>
+
+            <div class="mb-3">
+                <label class="fw-semibold">Name</label>
+                <input type="text" id="name" class="form-control" placeholder="Enter full name" />
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-semibold">Email</label>
+                <input type="email" id="email" class="form-control" placeholder="example@email.com" />
+            </div>
+
+            <div class="mb-3">
+                <label class="fw-semibold">Mobile No</label>
+                <input type="text" id="mobile" class="form-control" placeholder="10 digit mobile number" />
+            </div>
+
+
+            <div class="mb-3">
+                <label class="form-label">Password</label>
+
+                <div class="input-group">
+                    <input type="password"
+                           id="Password"
+                           name="Password"
+                           class="form-control"
+                           placeholder="Enter password"
+                           required />
+
+                    <span class="input-group-text" onclick="togglePassword()"
+                          style="cursor:pointer">
+                        <i class="fa-solid fa-eye" id="toggleIcon"></i>
+                    </span>
+                </div>
+            </div>
+
+
+            <div class="mb-3">
+                <label class="fw-semibold">Gender</label><br />
+                <input type="radio" name="gender" value="Male" /> Male
+                <input type="radio" name="gender" value="Female" class="ms-3" /> Female
+            </div>
+
+            <hr />
+
+            <!-- ================= LOCATION ================= -->
+            <h5 class="mb-3"> Location</h5>
+
+            <div class="mb-3">
+                <label>Country</label>
+                <select id="country" class="form-control">
+                    <option value="">-- Select Country --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>State</label>
+                <select id="state" class="form-control">
+                    <option value="">-- Select State --</option>
+                </select>
+            </div>
+
+            <div class="mb-3">
+                <label>City</label>
+                <select id="city" class="form-control">
+                    <option value="">-- Select City --</option>
+                </select>
+            </div>
+
+
+
+            <hr />
+
+            <!-- ================= EDUCATION DETAILS ================= -->
+            <h4 class="text-center mb-3 sticky-top bg-white py-2 border-bottom">
+                Education Details
+            </h4>
+
+            <form id="educationForm" onsubmit="return false;">
+                <label>Qualification</label>
+                <select id="qualification" class="form-control">
+                    <option value="">-- Select qualification --</option>
+                </select>
+
+                <select id="subject" class="form-control">
+                    <option value="">-- Select subjects --</option>
+                </select>
+
+                <div class="mb-3">
+                    <label>Passout Year</label>
+                    <input type="number" id="passYear" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>University</label>
+                    <input type="text" id="university" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>College</label>
+                    <input type="text" id="college" class="form-control" />
+                </div>
+
+                <div class="mb-3">
+                    <label>Percentage</label>
+                    <input type="number" id="percentage" class="form-control" step="0.01" />
+                </div>
+
+                <input type="hidden" id="employeeId" />
+
+                <div class="mb-3 text-center">
+                    <button type="button" class="btn btn-success" onclick="addEducation()"> Add</button>
+                    <button type="button" class="btn btn-primary ms-2" onclick="saveAll()">
+                        Save All
+                    </button>
+                </div>
+            </form>
+
+            <!-- ================= EDUCATION TABLE ================= -->
+            <h5 class="mt-4"> Added Education</h5>
+
+            <div class="table-responsive">
+                <table class="table table-bordered table-hover table-sm">
+                    <thead class="table-dark">
+                        <tr>
+                            @* <th>#</th> *@
+                            <th>Qualification</th>
+                            <th>Year</th>
+                            <th>University</th>
+                            <th>College</th>
+                            <th>%</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="eduTable"></tbody>
+                </table>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+    const API = "https://localhost:7067/api/Employee/";
+    let educationList = [];
+    let editIndex = -1;
+
+    $(document).ready(function () {
+        loadCountries();
+        loadQualifications();
+
+        // COUNTRY → STATE
+        $("#country").change(function () {
+            let countryId = $(this).val();
+
+            $("#state").html('<option value="">-- Select State --</option>');
+            $("#city").html('<option value="">-- Select City --</option>');
+
+            if (!countryId) return;
+
+            $.getJSON(CASCADE_API + "States/" + countryId, function (data) {
+                $.each(data, function (i, s) {
+                    $("#state").append(
+                        `<option value="${s.stateId}">${s.stateName}</option>`
+                    );
+                });
+            });
+        });
+
+
+        // STATE → CITY
+        $("#state").change(function () {
+            let stateId = $(this).val();
+            $("#city").html('<option value="">-- Select City --</option>');
+
+            if (!stateId) return;
+
+            $.getJSON(CASCADE_API + "Cities/" + stateId, function (data) {
+                $.each(data, function (i, c) {
+                    $("#city").append(
+                        `<option value="${c.cityId}">${c.cityName}</option>`
+                    );
+                });
+            });
+        });
+
+
+    $("#qualification").change(function () {
+        let qualificationId = $(this).val();
+        loadSubjectsByQualification(qualificationId);
+    });
+
+
+    // ================= LOAD COUNTRIES =================
+    function loadCountries() {
+        $.getJSON(CASCADE_API + "Countries", function (data) {
+            $("#country").html('<option value="">-- Select Country --</option>');
+            $.each(data, function (i, c) {
+                $("#country").append(
+                    `<option value="${c.countryId}">${c.countryName}</option>`
+                );
+            });
+        });
+    }
+
+    // ================= LOAD QUALIFICATIONS =================
+        function loadQualifications() {
+            $.getJSON(QUAL_API + "Qualifications", function (data) {
+                $("#qualification").html('<option value="">-- Select Qualification --</option>');
+                $.each(data, function (i, q) {
+                    $("#qualification").append(
+                        `<option value="${q.qualificationId}">${q.qualificationName}</option>`
+                    );
+                });
+            });
+        }
+
+    //Load subjects
+
+        function loadSubjectsByQualification(qualificationId) {
+
+            if (!qualificationId) {
+                $("#subject").html('<option value="">-- Select Subject --</option>');
+                return;
+            }
+
+            $.getJSON(QUAL_API + "Subjects/" + qualificationId, function (data) {
+                $("#subject").html('<option value="">-- Select Subject --</option>');
+
+                $.each(data, function (i, s) {
+                    $("#subject").append(
+                        `<option value="${s.subjectId}">${s.subjectName}</option>`
+                    );
+                });
+            });
+        }
+
+
+    // ================= SAVE ALL =================
+        function saveAll() {
+            let gender = $("input[name='gender']:checked").val();
+            if (!gender) return alert("Select Gender");
+            if (educationList.length === 0) return alert("Add education");
+
+            let fullAddress =
+                $("#country option:selected").text() + ", " +
+                $("#state option:selected").text() + ", " +
+                $("#city option:selected").text();
+
+            let payload = {
+                Name: $("#name").val().trim(),
+                Email: $("#email").val().trim(),
+                MobileNo: $("#mobile").val().trim(),
+                Password: $("#Password").val().trim(),
+                Gender: gender,
+                Address: fullAddress,
+                Educations: educationList
+            };
+
+            $.ajax({
+                url: EMP_API + "RegisterEmployee",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify(payload),
+                success: function () {
+                    alert("✔ Saved successfully");
+                    location.reload();
+                },
+                error: function (xhr) {
+                    alert("❌ Error: " + xhr.responseText);
+                }
+            });
+        }
+</script>
+
+

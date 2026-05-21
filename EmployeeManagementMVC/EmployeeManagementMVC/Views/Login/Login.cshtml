@@ -1,0 +1,219 @@
+﻿@{
+    ViewBag.Title = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Login</title>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f4f6f8;
+        }
+
+        .card {
+            width: 400px;
+            background: #fff;
+            padding: 20px;
+            margin: 100px auto;
+            border-radius: 8px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        input, button {
+            width: 100%;
+            padding: 10px;
+            margin-top: 10px;
+        }
+
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+
+        .link {
+            margin-top: 10px;
+            color: blue;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="card" id="loginDiv">
+        <h3>Login</h3>
+
+        <input type="email" id="loginEmail" placeholder="Email" />
+        <input type="password" id="loginPassword" placeholder="Password" />
+
+        <button onclick="login()">Login</button>
+
+        <div class="link" onclick="showForgot()">Forgot Password?</div>
+    </div>
+
+    <div class="card hidden" id="forgotDiv">
+        <h3>Forgot Password</h3>
+
+        <input type="email" id="forgotEmail" placeholder="Email" />
+        <button onclick="sendOtp()">Send OTP</button>
+
+        <hr />
+
+        <button onclick="showReset()">Reset Password</button>
+        <button onclick="showChange()">Change Password</button>
+
+        <div class="link" onclick="backToLogin()">Back to Login</div>
+    </div>
+
+    <div class="card hidden" id="resetDiv">
+        <h3>Reset Password</h3>
+
+        <input type="email" id="resetEmail" placeholder="Email" />
+        <input type="text" id="resetOtp" placeholder="OTP" />
+        <input type="password" id="resetNewPassword" placeholder="New Password" />
+
+        <button onclick="resetPassword()">Reset Password</button>
+
+        <div class="link" onclick="backToForgot()">Back</div>
+    </div>
+
+    <div class="card hidden" id="changeDiv">
+        <h3>Change Password</h3>
+
+        <input type="email" id="changeEmail" placeholder="Email" />
+        <input type="password" id="currentPassword" placeholder="Current Password" />
+        <input type="password" id="newPassword" placeholder="New Password" />
+        <input type="password" id="confirmPassword" placeholder="Confirm New Password" />
+
+        <button onclick="changePassword()">Change Password</button>
+
+        <div class="link" onclick="backToForgot()">Back</div>
+    </div>
+
+    <script>
+        var apiBase = "https://localhost:7067/api/Login";
+
+        function showForgot() {
+            $(".card").hide();
+            $("#forgotDiv").show();
+        }
+
+        function showReset() {
+            $(".card").hide();
+            $("#resetDiv").show();
+        }
+
+        function showChange() {
+            $(".card").hide();
+            $("#changeDiv").show();
+        }
+
+        function backToLogin() {
+            $(".card").hide();
+            $("#loginDiv").show();
+        }
+
+        function backToForgot() {
+            $(".card").hide();
+            $("#forgotDiv").show();
+        }
+
+        function login() {
+            $.ajax({
+                url: apiBase + "/login",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    Email: $("#loginEmail").val(),
+                    Password: $("#loginPassword").val()
+                }),
+                success: function () {
+                    window.location.href = "/Registration/Register";
+                },
+                error: function (xhr) {
+                    alert(xhr.responseText || "Invalid credentials");
+                }
+            });
+        }
+
+        function sendOtp() {
+            var email = $("#forgotEmail").val().trim();
+
+            if (email === "") {
+                alert("Please enter email");
+                return;
+            }
+
+            $.ajax({
+                url: apiBase + "/SendOTP?Email=" + encodeURIComponent(email),
+                type: "POST",
+                success: function () {
+                    alert("OTP sent successfully");
+                },
+                error: function (xhr) {
+                    alert(xhr.responseText);
+                }
+            });
+        }
+
+        function resetPassword() {
+            $.ajax({
+                url: apiBase + "/reset-password",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    Email: $("#resetEmail").val(),
+                    OTP: $("#resetOtp").val(),
+                    NewPassword: $("#resetNewPassword").val()
+                }),
+                success: function () {
+                    alert("Password reset successfully");
+                    backToLogin();
+                },
+                error: function (xhr) {
+                    alert(xhr.responseText);
+                }
+            });
+        }
+
+        function changePassword() {
+            if ($("#newPassword").val() !== $("#confirmPassword").val()) {
+                alert("Passwords do not match");
+                return;
+            }
+
+            $.ajax({
+                url: apiBase + "/change-password",
+                type: "POST",
+                contentType: "application/json",
+                data: JSON.stringify({
+                    Email: $("#changeEmail").val(),
+                    CurrentPassword: $("#currentPassword").val(),
+                    NewPassword: $("#newPassword").val(),
+                    ConfirmNewPassword: $("#confirmPassword").val()
+                }),
+                success: function () {
+                    alert("Password changed successfully");
+                    backToLogin();
+                },
+                error: function (xhr) {
+                    alert(xhr.responseText || "Current password incorrect");
+                }
+            });
+        }
+    </script>
+</body>
+</html>
